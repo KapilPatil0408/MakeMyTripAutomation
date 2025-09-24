@@ -32,8 +32,6 @@ public class MakeMyTripAutomation {
 		WebElement forCityLabelButton = wait.until(ExpectedConditions.visibilityOfElementLocated(forCityLabelLocator));
 		forCityLabelButton.click();
 
-		// input[@placeholder="From"]
-
 		By forCityInputTextboxLocator = By.xpath("//input[@placeholder=\"From\"]");
 		WebElement forCityInputTextbox = wait
 				.until(ExpectedConditions.visibilityOfElementLocated(forCityInputTextboxLocator));
