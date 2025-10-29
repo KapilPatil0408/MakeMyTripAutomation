@@ -9,8 +9,7 @@ import java.util.Locale;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -18,9 +17,10 @@ public class MakeMyTripAutomation {
 
 	public static void main(String[] args) {
 
-		ChromeOptions options = new ChromeOptions();
-		options.addArguments("--start-maximized");
-		WebDriver driver = new ChromeDriver(options);
+//		ChromeOptions options = new ChromeOptions();
+//		options.addArguments("--start-maximized");
+//		WebDriver driver = new ChromeDriver(options);
+		WebDriver driver = new FirefoxDriver();
 		driver.get("https://www.makemytrip.com/");
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
@@ -74,21 +74,23 @@ public class MakeMyTripAutomation {
 
 		List<WebElement> toCitySuggestionList = null;
 		if (state1) {
-			toCitySuggestionList = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(toCitySuggestionListLocator));
+			toCitySuggestionList = wait
+					.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(toCitySuggestionListLocator));
 		}
 		toCitySuggestionList.get(0).click();
-		
-		LocalDate targetDate= LocalDate.now();
-		targetDate=targetDate.plusDays(5);
-		String targetMonth= targetDate.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
-		int targetYear= targetDate.getYear();
-		int targetDay= targetDate.getDayOfMonth();
 
-		By calendarMonthLocator = By.xpath("//div[contains(text(),'"+targetMonth+" "+targetYear+"')]/ancestor::div[@class='DayPicker-Month']");
+		LocalDate targetDate = LocalDate.now();
+		targetDate = targetDate.plusDays(5);
+		String targetMonth = targetDate.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
+		int targetYear = targetDate.getYear();
+		int targetDay = targetDate.getDayOfMonth();
+
+		By calendarMonthLocator = By.xpath("//div[contains(text(),'" + targetMonth + " " + targetYear
+				+ "')]/ancestor::div[@class='DayPicker-Month']");
 		WebElement calendarMonth = wait.until(ExpectedConditions.visibilityOfElementLocated(calendarMonthLocator));
-		
-		By dateLocator= By.xpath(".//p[text()='"+targetDay+"']/ancestor::div[contains(@class,'DayPicker-Day')]");
-		WebElement date= calendarMonth.findElement(dateLocator);
+
+		By dateLocator = By.xpath(".//p[text()='" + targetDay + "']/ancestor::div[contains(@class,'DayPicker-Day')]");
+		WebElement date = calendarMonth.findElement(dateLocator);
 		date.click();
 	}
 }
